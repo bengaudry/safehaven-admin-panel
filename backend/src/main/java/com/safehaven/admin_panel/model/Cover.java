@@ -32,9 +32,19 @@ public class Cover {
     private String description;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "product_id", nullable = false)
+    @JoinColumn(name = "product_id", nullable = false, updatable = false)
     @JsonIgnore
     private InsuranceProduct product;
+
+
+    public Cover() {}
+
+    public Cover(String name, String coverType, BigDecimal coverageLimit) {
+        this.name = name;
+        this.coverType = coverType;
+        this.coverageLimit = coverageLimit;
+    }
+
 
     public Long getId() {
         return id;
