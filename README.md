@@ -1,5 +1,13 @@
 # Safehaven Admin Panel
 
+## Technologies
+### Backend
+
+- Java 17
+- Maven
+- Spring Boot
+- H2 database
+
 ## Backend routes
 
 - [GET] `/products` : Returns the list of all insurance products with their status (active/inactive).
