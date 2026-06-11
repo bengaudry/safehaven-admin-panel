@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 
 @Entity
@@ -36,11 +37,26 @@ public class InsuranceProduct {
     @Column(nullable = false)
     private boolean active = true;
 
+    @CreationTimestamp
     @Column(name = "creation_datetime", nullable = false, updatable = false)
     private LocalDateTime creationDatetime;
 
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Cover> covers = new ArrayList<>();
+
+    public InsuranceProduct() {
+    }
+
+    public InsuranceProduct(String name, ProductType type, BigDecimal basePremium) {
+        this.name = name;
+        this.type = type;
+        this.basePremium = basePremium;
+    }
+
+    public InsuranceProduct(String name, ProductType type, BigDecimal basePremium, Boolean active) {
+        this(name , type, basePremium);
+        this.active = active;
+    }
 
     public Long getId() {
         return id;
