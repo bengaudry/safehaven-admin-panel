@@ -1,5 +1,6 @@
 package com.safehaven.admin_panel.controller;
 
+import com.safehaven.admin_panel.dto.CreateCoverRequest;
 import com.safehaven.admin_panel.dto.CreateProductRequest;
 import com.safehaven.admin_panel.dto.UpdateProductRequest;
 import com.safehaven.admin_panel.model.Cover;
@@ -60,6 +61,13 @@ public class InsuranceProductController {
     public ResponseEntity<List<Cover>> getProductCovers(@PathVariable Long id) {
         return this.service.getSpecificProduct(id)
                 .map(product -> ResponseEntity.ok(product.getCovers()))
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PostMapping("/{id}/covers")
+    public ResponseEntity<Cover> createCoverForProduct(@PathVariable Long id, @Valid @RequestBody CreateCoverRequest req) {
+        return this.service.addCoverToProduct(id, req)
+                .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 

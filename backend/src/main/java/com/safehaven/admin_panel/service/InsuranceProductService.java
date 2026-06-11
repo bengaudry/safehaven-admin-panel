@@ -1,8 +1,11 @@
 package com.safehaven.admin_panel.service;
 
+import com.safehaven.admin_panel.dto.CreateCoverRequest;
 import com.safehaven.admin_panel.dto.CreateProductRequest;
 import com.safehaven.admin_panel.dto.UpdateProductRequest;
+import com.safehaven.admin_panel.model.Cover;
 import com.safehaven.admin_panel.model.InsuranceProduct;
+import com.safehaven.admin_panel.repository.CoverRepository;
 import com.safehaven.admin_panel.repository.InsuranceProductRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,10 +18,12 @@ import java.util.Optional;
 public class InsuranceProductService {
 
     private final InsuranceProductRepository repository;
+    private final CoverRepository coverRepository;
 
     @Autowired
-    public InsuranceProductService(InsuranceProductRepository repository) {
+    public InsuranceProductService(InsuranceProductRepository repository, CoverRepository coverRepository) {
         this.repository = repository;
+        this.coverRepository = coverRepository;
     }
 
     public List<InsuranceProduct> getAllProducts() {
@@ -70,5 +75,19 @@ public class InsuranceProductService {
         }
         this.repository.deleteById(id);
         return true;
+    }
+
+    public Optional<Cover> addCoverToProduct(Long productId, CreateCoverRequest req) {
+        return this.repository.findById(productId).map(product -> {
+            Cover cover = new Cover();
+            cover.setName(req.getName());
+            cover.setCoverType(req.getCoverType());
+            cover.setCoverageLimit(req.getCoverageLimit());
+            cover.setDescription(req.getDescription());
+
+            cover.setProduct(product);
+
+            return this.coverRepository.save(cover);
+        });
     }
 }
