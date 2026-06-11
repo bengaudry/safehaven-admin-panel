@@ -1,14 +1,14 @@
 package com.safehaven.admin_panel.controller;
 
+import com.safehaven.admin_panel.dto.CreateProductRequest;
 import com.safehaven.admin_panel.model.Cover;
 import com.safehaven.admin_panel.model.InsuranceProduct;
 import com.safehaven.admin_panel.service.InsuranceProductService;
 
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -25,6 +25,12 @@ public class InsuranceProductController {
     @GetMapping()
     public ResponseEntity<List<InsuranceProduct>> getAllProducts() {
         return ResponseEntity.ok(this.service.getAllProducts());
+    }
+
+    @PostMapping()
+    public ResponseEntity<InsuranceProduct> createProduct(@Valid @RequestBody CreateProductRequest request) {
+        InsuranceProduct savedProduct = this.service.createProduct(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
     }
 
     @GetMapping("/{id}")
