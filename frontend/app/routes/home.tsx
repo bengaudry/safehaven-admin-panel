@@ -1,5 +1,6 @@
 import type { Route } from "./+types/home";
 import { Welcome } from "../welcome/welcome";
+import {InsuranceProductService} from "~/services/InsuranceProductService";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -9,5 +10,6 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
+  InsuranceProductService.getAllInsuranceProducts().then(console.log)
   return <Welcome />;
 }
