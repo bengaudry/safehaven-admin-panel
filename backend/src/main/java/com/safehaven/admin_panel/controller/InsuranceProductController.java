@@ -1,6 +1,7 @@
 package com.safehaven.admin_panel.controller;
 
 import com.safehaven.admin_panel.dto.CreateProductRequest;
+import com.safehaven.admin_panel.dto.UpdateProductRequest;
 import com.safehaven.admin_panel.model.Cover;
 import com.safehaven.admin_panel.model.InsuranceProduct;
 import com.safehaven.admin_panel.service.InsuranceProductService;
@@ -38,6 +39,21 @@ public class InsuranceProductController {
         return this.service.getSpecificProduct(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<InsuranceProduct> updateProduct(@PathVariable Long id, @Valid @RequestBody UpdateProductRequest req) {
+        return this.service.updateProduct(id, req)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
+        if (this.service.deleteProduct(id)) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @GetMapping("/{id}/covers")

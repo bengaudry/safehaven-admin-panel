@@ -1,6 +1,7 @@
 package com.safehaven.admin_panel.service;
 
 import com.safehaven.admin_panel.dto.CreateProductRequest;
+import com.safehaven.admin_panel.dto.UpdateProductRequest;
 import com.safehaven.admin_panel.model.InsuranceProduct;
 import com.safehaven.admin_panel.repository.InsuranceProductRepository;
 
@@ -40,4 +41,34 @@ public class InsuranceProductService {
         return this.repository.save(insuranceProduct);
     }
 
+    public Optional<InsuranceProduct> updateProduct(Long id, UpdateProductRequest req) {
+        return this.repository.findById(id).map(existingProduct -> {
+
+            if (req.getName() != null) {
+                existingProduct.setName(req.getName());
+            }
+            if (req.getType() != null) {
+                existingProduct.setType(req.getType());
+            }
+            if (req.getDescription() != null) {
+                existingProduct.setDescription(req.getDescription());
+            }
+            if (req.getBasePremium() != null) {
+                existingProduct.setBasePremium(req.getBasePremium());
+            }
+            if (req.isActive() != null) {
+                existingProduct.setActive(req.isActive());
+            }
+
+            return this.repository.save(existingProduct);
+        });
+    }
+
+    public boolean deleteProduct(Long id) {
+        if (!this.repository.existsById(id)) {
+            return false;
+        }
+        this.repository.deleteById(id);
+        return true;
+    }
 }
