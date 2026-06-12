@@ -3,7 +3,6 @@ import type {Route} from "+types/routes/products/+types";
 import type {InsuranceProduct} from "~/types/InsuranceProduct";
 import {InsuranceProductService} from "~/services/InsuranceProductService";
 import {PageWrapper} from "~/components/PageWrapper";
-import {Pill} from "~/components/Pill";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -14,6 +13,7 @@ import {NavLink, useNavigate} from "react-router";
 import {Button} from "~/components/ui/button";
 import {CoverCard} from "~/components/CoverCard";
 import {useState} from "react";
+import {Badge} from "~/components/ui/badge";
 
 export function meta({}: Route.MetaArgs) {
     return [
@@ -71,9 +71,9 @@ export default function Index({loaderData}: Route.ComponentProps) {
 
             <div className="flex items-center justify-between">
                 <div className="flex flex-row items-center gap-2">
-                    {product.active ? <Pill color="success">Active</Pill> : <Pill color="warning">Inactive</Pill>}
-                    &middot;
-                    <span>{product.type}</span>
+                    {product.active ? <Badge className="bg-green-200 text-green-700" color="success">Active</Badge> :
+                        <Badge className="bg-orange-200 text-orange-700">Inactive</Badge>}                    &middot;
+                    <Badge variant="outline">{product.type}</Badge>
                     &middot;
                     <span>{product.creationDatetime.toLocaleDateString()}</span>
                 </div>

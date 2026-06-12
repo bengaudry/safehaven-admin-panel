@@ -8,6 +8,10 @@
 - Spring Boot
 - H2 database
 
+### Frontend
+
+
+
 ## Backend routes
 
 - [GET] `/products` : Returns the list of all insurance products with their status (active/inactive).

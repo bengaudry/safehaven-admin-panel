@@ -1,6 +1,7 @@
 import type {Cover} from "~/types/Cover";
 import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger} from "~/components/ui/dropdown-menu";
 import {Button} from "~/components/ui/button";
+import {Badge} from "~/components/ui/badge";
 import {EllipsisVerticalIcon} from "lucide-react";
 import {CoverService} from "~/services/CoverService";
 import {useNavigate} from "react-router";
@@ -27,7 +28,7 @@ export function CoverCard({cover, productId}: { cover: Cover, productId: number 
                 <p className="text-neutral-500">{cover.description || "No description"}</p>
                 <span>Limit : {cover.coverageLimit}€</span>
             </div>
-            <span className="text-neutral-500">{cover.coverType}</span>
+            <Badge variant="outline">{cover.coverType}</Badge>
         </div>
 
         <DropdownMenu>

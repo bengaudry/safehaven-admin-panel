@@ -1,6 +1,6 @@
 import type {InsuranceProduct} from "~/types/InsuranceProduct";
 import {NavLink} from "react-router";
-import {Pill} from "~/components/Pill";
+import {Badge} from "~/components/ui/badge";
 
 export function InsuranceProductCard({product}: { product: InsuranceProduct }) {
     return <NavLink to={`/products/${product.id}`}
@@ -10,7 +10,8 @@ export function InsuranceProductCard({product}: { product: InsuranceProduct }) {
             <span>{product.type} &middot; {product.covers.length} covers</span>
         </div>
         <div className="text-right">
-            {product.active ? <Pill color="success">Active</Pill> : <Pill color="warning">Inactive</Pill>}
+            {product.active ? <Badge className="bg-green-200 text-green-700" color="success">Active</Badge> :
+                <Badge className="bg-orange-200 text-orange-700">Inactive</Badge>}
             <span className="block font-medium mt-1">{product.basePremium}€</span>
         </div>
     </NavLink>
