@@ -3,6 +3,7 @@ import {InsuranceProductService} from "~/services/InsuranceProductService";
 import type {InsuranceProduct} from "~/types/InsuranceProduct";
 import {PageWrapper} from "~/components/PageWrapper";
 import {InsuranceProductCard} from "~/components/InsuranceProductCard";
+import {Button} from "~/components/ui/button";
 
 export function meta({}: Route.MetaArgs) {
     return [
@@ -30,6 +31,8 @@ export default function Index({loaderData}: Route.ComponentProps) {
     }
 
     return (<PageWrapper title="Insurance products">
+        {data.length === 0 && <p className="text-neutral-500">No insurance products yet. Create one below.</p>}
+        <Button size="lg" className="w-full mt-4">Create a new Insurance Product</Button>
         <ul className="flex flex-col gap-4 mt-6">
             {data.map((product) => (
                 <li key={product.id}>

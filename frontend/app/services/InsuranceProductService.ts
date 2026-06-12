@@ -46,7 +46,7 @@ export class InsuranceProductService {
     /**
      * Create a new insurance product
      */
-    static async createProduct(productId: number, product: InsuranceProductBase): Promise<InsuranceProduct> {
+    static async createProduct(product: InsuranceProductBase): Promise<InsuranceProduct> {
         try {
             const {data} = await api.post(`/products`, product);
             return data;
@@ -65,6 +65,18 @@ export class InsuranceProductService {
             return data;
         } catch (error) {
             console.error(`Error editing insurance product ${productId} : ${error}`);
+            throw error;
+        }
+    }
+
+    /**
+     * Delete an insurance product
+     */
+    static async deleteProduct(productId: number): Promise<void> {
+        try {
+            await api.delete(`/products/${productId}`);
+        } catch (error) {
+            console.error(`Error deleting insurance product ${productId} : ${error}`);
             throw error;
         }
     }

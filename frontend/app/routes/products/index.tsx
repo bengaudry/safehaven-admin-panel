@@ -10,9 +10,10 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
-import {NavLink} from "react-router";
+import {NavLink, useNavigate} from "react-router";
 import {Button} from "~/components/ui/button";
 import {CoverCard} from "~/components/CoverCard";
+import {useState} from "react";
 
 export function meta({}: Route.MetaArgs) {
     return [
@@ -33,10 +34,36 @@ export async function loader({params}: Route.LoaderArgs): Promise<{ data: Insura
 }
 
 export default function Index({loaderData}: Route.ComponentProps) {
-    const {error, data: product} = loaderData;
+    const {error, data} = loaderData;
+
+    const [product, setProduct] = useState<InsuranceProduct>(data as InsuranceProduct);
+
+    const navigate = useNavigate();
 
     if (error !== null) {
         return <p>{error}</p>
+    }
+
+    const handleToggleProductActivityStatus = async () => {
+        const prevActiveStatus = product.active
+        try {
+            setProduct((p) => ({...p, active: !p.active}));
+            await InsuranceProductService.editProduct(product.id, {active: !product.active});
+        } catch (error) {
+            alert("Error occurred while changing product activity status");
+            setProduct((p) => ({...p, active: prevActiveStatus}))
+        }
+    }
+
+    const handleDeleteProduct = async () => {
+        try {
+            if (confirm("Are you sure you want to delete this product?")) {
+                await InsuranceProductService.deleteProduct(product.id);
+                navigate("/");
+            }
+        } catch (error) {
+            alert("Error occurred while deleting product");
+        }
     }
 
     return (<PageWrapper title={`${product.name} - ${product.basePremium}€`}>
@@ -56,9 +83,10 @@ export default function Index({loaderData}: Route.ComponentProps) {
                         <Button variant="outline"><EllipsisVerticalIcon/></Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent>
-                        <DropdownMenuItem>{product.active ? "Deactivate" : "Activate"}</DropdownMenuItem>
+                        <DropdownMenuItem
+                            onClick={handleToggleProductActivityStatus}>{product.active ? "Deactivate" : "Activate"}</DropdownMenuItem>
                         <DropdownMenuItem>Edit</DropdownMenuItem>
-                        <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+                        <DropdownMenuItem variant="destructive" onClick={handleDeleteProduct}>Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
             </div>

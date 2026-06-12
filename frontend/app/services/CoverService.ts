@@ -47,8 +47,7 @@ export class CoverService {
      */
     static async deleteCover(coverId: number): Promise<void> {
         try {
-            const {data} = await api.delete(`/covers/${coverId}`);
-            return data;
+            await api.delete(`/covers/${coverId}`);
         } catch (error) {
             console.error(`Error deleting cover ${coverId} : ${error}`);
             throw error;
