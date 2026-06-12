@@ -2,8 +2,23 @@ import type {Cover} from "~/types/Cover";
 import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger} from "~/components/ui/dropdown-menu";
 import {Button} from "~/components/ui/button";
 import {EllipsisVerticalIcon} from "lucide-react";
+import {CoverService} from "~/services/CoverService";
+import {useNavigate} from "react-router";
 
-export function CoverCard({cover}: { cover: Cover }) {
+export function CoverCard({cover, productId}: { cover: Cover, productId: number }) {
+    const navigate = useNavigate();
+
+    const handleDeleteCover = async () => {
+        try {
+            if (confirm("Are you sure you want to delete this cover?")) {
+                await CoverService.deleteCover(cover.id);
+                navigate(0);
+            }
+        } catch (error) {
+            alert("Error occurred while deleting product");
+        }
+    }
+
     return <li
         className="flex flex-row items-center gap-2 justify-between border border-neutral-300 rounded-lg pr-4">
         <div className="w-full h-full p-4 flex flex-row items-center justify-between gap-2">
@@ -21,7 +36,7 @@ export function CoverCard({cover}: { cover: Cover }) {
             </DropdownMenuTrigger>
             <DropdownMenuContent>
                 <DropdownMenuItem>Edit</DropdownMenuItem>
-                <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+                <DropdownMenuItem variant="destructive" onClick={handleDeleteCover}>Delete</DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
     </li>

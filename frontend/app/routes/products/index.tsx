@@ -94,9 +94,11 @@ export default function Index({loaderData}: Route.ComponentProps) {
             <h2 className="text-2xl font-bold mt-8 mb-3">Covers</h2>
             <ul className="flex flex-col gap-4">
                 {product.covers.map((cover) => (
-                    <CoverCard key={cover.id} cover={cover}/>
+                    <CoverCard key={cover.id} cover={cover} productId={product.id}/>
                 ))}
             </ul>
+            {product.covers.length === 0 &&
+                <p className="text-neutral-500">No covers for this insurance product yet.</p>}
 
             <Button asChild size="lg" className="mt-6 w-full">
                 <NavLink to={`/products/${product.id}/covers/new`}>
