@@ -1,7 +1,6 @@
 import type {Route} from "./+types/index";
 import {InsuranceProductService} from "~/services/InsuranceProductService";
 import type {InsuranceProduct} from "~/types/InsuranceProduct";
-import {NavLink} from "react-router";
 import {PageWrapper} from "~/components/PageWrapper";
 import {InsuranceProductCard} from "~/components/InsuranceProductCard";
 
@@ -31,9 +30,9 @@ export default function Index({loaderData}: Route.ComponentProps) {
     }
 
     return (<PageWrapper title="Insurance products">
-        <ul className="flex flex-col gap-4">
+        <ul className="flex flex-col gap-4 mt-6">
             {data.map((product) => (
-                <li>
+                <li key={product.id}>
                     <InsuranceProductCard product={product} />
                 </li>
             ))}
