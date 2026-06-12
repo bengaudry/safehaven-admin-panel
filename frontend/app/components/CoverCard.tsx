@@ -11,7 +11,7 @@ export function CoverCard({cover, productId}: { cover: Cover, productId: number 
 
     const handleDeleteCover = async () => {
         try {
-            if (confirm("Are you sure you want to delete this cover?")) {
+            if (confirm(`Are you sure you want to delete the cover '${cover.name}'?`)) {
                 await CoverService.deleteCover(cover.id);
                 navigate(0);
             }
@@ -36,7 +36,7 @@ export function CoverCard({cover, productId}: { cover: Cover, productId: number 
                 <Button variant="outline"><EllipsisVerticalIcon/></Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
-                <DropdownMenuItem>Edit</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => navigate(`/products/${productId}/covers/${cover.id}/edit`)}>Edit</DropdownMenuItem>
                 <DropdownMenuItem variant="destructive" onClick={handleDeleteCover}>Delete</DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

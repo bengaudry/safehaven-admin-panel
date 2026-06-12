@@ -96,7 +96,7 @@ export default function Index({loaderData}: Route.ComponentProps) {
             <h2 className="text-2xl font-bold mt-8 mb-3">Covers</h2>
             <ul className="flex flex-col gap-4">
                 {product.covers.map((cover) => (
-                    <CoverCard key={cover.id} cover={cover} productId={product.id}/>
+                    <CoverCard key={cover.id} cover={cover} productId={product.id} />
                 ))}
             </ul>
             {product.covers.length === 0 &&
