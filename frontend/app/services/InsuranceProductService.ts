@@ -1,5 +1,5 @@
 import {api} from "~/lib/api";
-import type {InsuranceProduct} from "~/types/InsuranceProduct";
+import type {InsuranceProduct, InsuranceProductBase} from "~/types/InsuranceProduct";
 import type {Cover} from "~/types/Cover";
 
 export class InsuranceProductService {
@@ -9,7 +9,7 @@ export class InsuranceProductService {
      */
     static async getAllInsuranceProducts(): Promise<Array<InsuranceProduct>> {
         try {
-            const { data } = await api.get('/products');
+            const {data} = await api.get('/products');
             return data.map(this.parseInsuranceProductResponse);
         } catch (error) {
             console.error('Error fetching insurance products:', error);
@@ -22,7 +22,7 @@ export class InsuranceProductService {
      */
     static async getInsuranceProductById(id: number): Promise<InsuranceProduct> {
         try {
-            const { data } = await api.get(`/products/${id}`);
+            const {data} = await api.get(`/products/${id}`);
             return this.parseInsuranceProductResponse(data);
         } catch (error) {
             console.error(`Error fetching insurance product with id ${id} : ${error}`);
@@ -35,10 +35,36 @@ export class InsuranceProductService {
      */
     static async getProductCovers(productId: number): Promise<Array<Cover>> {
         try {
-            const { data } = await api.get(`/products/${productId}/covers`);
+            const {data} = await api.get(`/products/${productId}/covers`);
             return data;
         } catch (error) {
             console.error(`Error fetching insurance product covers with product id ${productId} : ${error}`);
+            throw error;
+        }
+    }
+
+    /**
+     * Create a new insurance product
+     */
+    static async createProduct(productId: number, product: InsuranceProductBase): Promise<InsuranceProduct> {
+        try {
+            const {data} = await api.post(`/products`, product);
+            return data;
+        } catch (error) {
+            console.error(`Error creating insurance product : ${error}`);
+            throw error;
+        }
+    }
+
+    /**
+     * Edit an insurance product
+     */
+    static async editProduct(productId: number, product: Partial<InsuranceProductBase>): Promise<InsuranceProduct> {
+        try {
+            const {data} = await api.patch(`/products/${productId}`, product);
+            return data;
+        } catch (error) {
+            console.error(`Error editing insurance product ${productId} : ${error}`);
             throw error;
         }
     }
