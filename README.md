@@ -10,6 +10,12 @@
 
 ### Frontend
 
+- React
+- React Router v7
+- TailwindCSS
+- Axios
+- Zod
+- ShadcnUI
 
 
 ## Backend routes
