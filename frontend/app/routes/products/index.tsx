@@ -85,7 +85,9 @@ export default function Index({loaderData}: Route.ComponentProps) {
                     <DropdownMenuContent>
                         <DropdownMenuItem
                             onClick={handleToggleProductActivityStatus}>{product.active ? "Deactivate" : "Activate"}</DropdownMenuItem>
-                        <DropdownMenuItem>Edit</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() =>
+                            navigate(`/products/${product.id}/edit`)
+                        }>Edit</DropdownMenuItem>
                         <DropdownMenuItem variant="destructive" onClick={handleDeleteProduct}>Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
