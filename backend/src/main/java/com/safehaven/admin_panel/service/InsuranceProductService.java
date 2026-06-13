@@ -70,11 +70,10 @@ public class InsuranceProductService {
     }
 
     public boolean deleteProduct(Long id) {
-        if (!this.repository.existsById(id)) {
-            return false;
-        }
-        this.repository.deleteById(id);
-        return true;
+        return repository.findById(id).map(product -> {
+            repository.delete(product);
+            return true;
+        }).orElse(false);
     }
 
     public Optional<Cover> addCoverToProduct(Long productId, CreateCoverRequest req) {
@@ -86,6 +85,7 @@ public class InsuranceProductService {
             cover.setDescription(req.getDescription());
 
             cover.setProduct(product);
+            product.getCovers().add(cover);
 
             return this.coverRepository.save(cover);
         });

@@ -29,12 +29,6 @@ public class CoverService {
         return this.repository.findById(id);
     }
 
-    public Cover createCover(Long insuranceProductId, CreateCoverRequest req) {
-        Cover cover = new Cover();
-
-        return this.repository.save(cover);
-    }
-
     public Optional<Cover> updateCover(Long id, UpdateCoverRequest req) {
         return this.repository.findById(id).map(existingCover -> {
 
@@ -56,10 +50,17 @@ public class CoverService {
     }
 
     public boolean deleteCover(Long id) {
-        if (!this.repository.existsById(id)) {
-            return false;
-        }
-        this.repository.deleteById(id);
-        return true;
+        return repository.findById(id).map(cover -> {
+
+            InsuranceProduct product = cover.getProduct();
+
+            if (product != null) {
+                product.getCovers().remove(cover);
+            }
+
+            repository.delete(cover);
+
+            return true;
+        }).orElse(false);
     }
 }
