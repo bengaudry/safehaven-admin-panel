@@ -4,7 +4,7 @@ AUTHOR : Ben GAUDRY
 
 ## Overview
 
-Safehavn admin panel is an interface / api to handle insurance products and their related covers.
+Safehaven admin panel is an interface / api to handle insurance products and their related covers.
 
 ## Prerequisites
 
@@ -12,6 +12,15 @@ Safehavn admin panel is an interface / api to handle insurance products and thei
 - **Maven**
 - **Node.js**
 - **pnpm**
+
+
+## Installation
+
+Only the frontend needs installation, that can be done with : 
+```bash
+cd frontend
+pnpm install
+```
 
 
 ## Run the application
@@ -22,13 +31,16 @@ cd backend
 mvn spring-boot:run
 ```
 
+It will be accessible at `http://localhost:8080`.
+
+
 Then in another terminal, if you want to access the web interface, start the frontend with :
 ```bash
 cd frontend
 pnpm dev
 ```
 
-NOTE : You need to have previously installed dependencies with `pnpm install`
+It will be accessible at `http://localhost:5173`.
 
 
 ## Testing
