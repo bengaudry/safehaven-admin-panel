@@ -17,6 +17,7 @@ import type {
 } from "~/types/InsuranceProduct";
 import { PageWrapper } from "~/components/PageWrapper";
 import { BackButton } from "~/components/BackButton";
+import { FormFooterButtons } from "~/components/form/FormFooterButtons";
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: "Safehaven Admin - Create a new insurance product" }];
@@ -202,18 +203,12 @@ export default function CreateProductPage() {
         </CardContent>
       </Card>
 
-      <div className="flex justify-end gap-3 pt-1">
-        <Button
-          variant="outline"
-          onClick={() => navigate("/")}
-          disabled={isSubmitting}
-        >
-          Cancel
-        </Button>
-        <Button onClick={handleSubmit} disabled={isSubmitting}>
-          {isSubmitting ? "Creating…" : "Create product"}
-        </Button>
-      </div>
+      <FormFooterButtons
+        cancelBtnTo={`/`}
+        submitBtnLabel={isSubmitting ? "Creating…" : "Create product"}
+        isSubmitting={isSubmitting}
+        onSubmit={handleSubmit}
+      />
     </PageWrapper>
   );
 }

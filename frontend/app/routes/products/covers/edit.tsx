@@ -13,6 +13,7 @@ import { CoverService } from "~/services/CoverService";
 import type { Cover, CoverBase } from "~/types/Cover";
 import { PageWrapper } from "~/components/PageWrapper";
 import { BackButton } from "~/components/BackButton";
+import { FormFooterButtons } from "~/components/form/FormFooterButtons";
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: "Safehaven Admin - Edit cover" }];
@@ -193,18 +194,12 @@ export default function EditCoverPage({ loaderData }: Route.ComponentProps) {
         </CardContent>
       </Card>
 
-      <div className="flex justify-end gap-3 pt-1">
-        <Button
-          variant="outline"
-          onClick={() => navigate(`/products/${productId}`)}
-          disabled={isSubmitting}
-        >
-          Cancel
-        </Button>
-        <Button onClick={handleSubmit} disabled={isSubmitting}>
-          {isSubmitting ? "Saving…" : "Save changes"}
-        </Button>
-      </div>
+      <FormFooterButtons
+        cancelBtnTo={`/products/${productId}`}
+        submitBtnLabel={isSubmitting ? "Saving…" : "Save changes"}
+        isSubmitting={isSubmitting}
+        onSubmit={handleSubmit}
+      />
     </PageWrapper>
   );
 }

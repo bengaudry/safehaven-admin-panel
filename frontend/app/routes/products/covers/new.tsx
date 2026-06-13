@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import type { Route } from "+types/routes/products/covers/+types/new";
 
-import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
@@ -13,6 +12,7 @@ import { CoverService } from "~/services/CoverService";
 import type { CoverBase } from "~/types/Cover";
 import { PageWrapper } from "~/components/PageWrapper";
 import { BackButton } from "~/components/BackButton";
+import { FormFooterButtons } from "~/components/form/FormFooterButtons";
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: "Safehaven Admin - Create a new cover" }];
@@ -168,18 +168,12 @@ export default function CreateCoverPage() {
         </CardContent>
       </Card>
 
-      <div className="flex justify-end gap-3 pt-1">
-        <Button
-          variant="outline"
-          onClick={() => navigate(`/products/${productId}`)}
-          disabled={isSubmitting}
-        >
-          Cancel
-        </Button>
-        <Button onClick={handleSubmit} disabled={isSubmitting}>
-          {isSubmitting ? "Creating…" : "Create cover"}
-        </Button>
-      </div>
+      <FormFooterButtons
+        cancelBtnTo={`/products/${productId}`}
+        submitBtnLabel={isSubmitting ? "Creating…" : "Create cover"}
+        isSubmitting={isSubmitting}
+        onSubmit={handleSubmit}
+      />
     </PageWrapper>
   );
 }
