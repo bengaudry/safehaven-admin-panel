@@ -1,11 +1,12 @@
 package com.safehaven.admin_panel.dto;
 
-import com.safehaven.admin_panel.model.ProductType;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
 public class UpdateCoverRequest {
+    @Size(min = 1, message = "Name cannot be empty if provided")
     private String name;
     private String coverType;
     private String description;

@@ -1,15 +1,12 @@
 package com.safehaven.admin_panel.dto;
 
 import com.safehaven.admin_panel.model.ProductType;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 
 public class UpdateProductRequest {
-    @NotEmpty
+    @Size(min = 1, message = "Name cannot be empty if provided")
     private String name;
     private ProductType type;
     private String description;
