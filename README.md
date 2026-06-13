@@ -18,6 +18,33 @@
 - ShadcnUI
 
 
+## Run the application
+
+First start the backend with :
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+Then in another terminal, if you want to access the web interface, start the frontend with :
+```bash
+cd frontend
+pnpm dev
+```
+
+NOTE : You need to have previously installed dependencies with `pnpm install`
+
+
+## Testing
+
+To run tests for the backend, run the following commands : 
+
+```bash
+cd backend
+mvn test
+```
+
+
 ## Backend routes
 
 - [GET] `/products` : Returns the list of all insurance products with their status (active/inactive).
