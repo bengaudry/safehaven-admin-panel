@@ -6,12 +6,9 @@ import com.safehaven.admin_panel.dto.UpdateProductRequest;
 import com.safehaven.admin_panel.model.Cover;
 import com.safehaven.admin_panel.model.InsuranceProduct;
 import com.safehaven.admin_panel.model.ProductType;
-import com.safehaven.admin_panel.repository.InsuranceProductRepository;
-import com.safehaven.admin_panel.service.CoverService;
 import com.safehaven.admin_panel.service.InsuranceProductService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -120,7 +117,10 @@ public class InsuranceProductControllerTest {
         mockMvc.perform(post("/products")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.basePremium").exists())
+                .andExpect(jsonPath("$.name").exists())
+                .andExpect(jsonPath("$.type").exists());
     }
 
     // [GET] /products/{id}
@@ -183,11 +183,14 @@ public class InsuranceProductControllerTest {
     }
 
     @Test
-    void patchProductById_WhenProductDoesNotExist_ShouldReturn404() throws Exception {
+    void patchProductById_WhenProductDoesNotExist_WithValidData_ShouldReturn404() throws Exception {
         UpdateProductRequest request = new UpdateProductRequest();
         request.setName("Product 2");
+        request.setBasePremium(BigDecimal.TEN);
+        request.setType(ProductType.TRAVEL);
 
-        when(service.getSpecificProduct(1L)).thenReturn(Optional.empty());
+        when(service.updateProduct(eq(1L), any(UpdateProductRequest.class)))
+                .thenReturn(Optional.empty());
 
         mockMvc.perform(patch("/products/1")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -196,7 +199,7 @@ public class InsuranceProductControllerTest {
     }
 
     @Test
-    void patchProductById_WithInvalidData_ShouldReturn400AndErrors() throws Exception {
+    void patchProductById_WhenProductExists_WithInvalidData_ShouldReturn400AndErrors() throws Exception {
         UpdateProductRequest request = new UpdateProductRequest();
         request.setName("");
         request.setBasePremium(BigDecimal.ZERO);
@@ -204,7 +207,9 @@ public class InsuranceProductControllerTest {
         mockMvc.perform(patch("/products/1")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.name").exists())
+                .andExpect(jsonPath("$.basePremium").exists());
     }
 
 
@@ -298,7 +303,9 @@ public class InsuranceProductControllerTest {
         mockMvc.perform(post("/products/1/covers")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.name").exists())
+                .andExpect(jsonPath("$.coverageLimit").exists());
     }
 
 }
