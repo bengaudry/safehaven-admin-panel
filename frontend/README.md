@@ -6,7 +6,7 @@
 - `app/`: Contains all the app code
   - `components/`: Reusable react components
     - `layout/`: Layout components
-    - `ui/`: Shadcn UI components
+    - `ui/`: ShadcnUI components
   - `lib/`: Util ts files such as configuration and api client
   - `routes/`: The content of the pages goes here
   - `services/`: The services that interact with the API
