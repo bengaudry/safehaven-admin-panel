@@ -12,6 +12,7 @@ import {cn} from "~/lib/utils";
 import {CoverService} from "~/services/CoverService";
 import type {Cover, CoverBase} from "~/types/Cover";
 import {PageWrapper} from "~/components/PageWrapper";
+import {BackButton} from "~/components/BackButton";
 
 export function meta({}: Route.MetaArgs) {
     return [{title: "Safehaven Admin - Edit cover"}];
@@ -86,7 +87,7 @@ export default function EditCoverPage({loaderData}: Route.ComponentProps) {
     }
 
     return (
-        <PageWrapper title="Edit Cover">
+        <PageWrapper title="Edit Cover" Before={<BackButton to={`/products/${productId}`} />}>
             <Card>
                 <CardHeader>
                     <CardTitle className="text-base">Cover details</CardTitle>

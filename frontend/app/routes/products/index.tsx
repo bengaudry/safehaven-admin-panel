@@ -14,6 +14,7 @@ import {Button} from "~/components/ui/button";
 import {CoverCard} from "~/components/CoverCard";
 import {useState} from "react";
 import {Badge} from "~/components/ui/badge";
+import {BackButton} from "~/components/BackButton";
 
 export function meta({}: Route.MetaArgs) {
     return [
@@ -66,7 +67,8 @@ export default function Index({loaderData}: Route.ComponentProps) {
         }
     }
 
-    return (<PageWrapper title={`${product.name} - ${product.basePremium}€`}>
+    return (<PageWrapper title={`${product.name} - ${product.basePremium}€`}
+                         Before={<BackButton to="/" label="Back to products"/>}>
             <p className="text-neutral-500 mb-3">{product.description || "No description"}</p>
 
             <div className="flex items-center justify-between">
@@ -96,7 +98,7 @@ export default function Index({loaderData}: Route.ComponentProps) {
             <h2 className="text-2xl font-bold mt-8 mb-3">Covers</h2>
             <ul className="flex flex-col gap-4">
                 {product.covers.map((cover) => (
-                    <CoverCard key={cover.id} cover={cover} productId={product.id} />
+                    <CoverCard key={cover.id} cover={cover} productId={product.id}/>
                 ))}
             </ul>
             {product.covers.length === 0 &&

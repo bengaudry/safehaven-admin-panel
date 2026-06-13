@@ -13,6 +13,7 @@ import {cn} from "~/lib/utils";
 import {InsuranceProductService} from "~/services/InsuranceProductService";
 import type {InsuranceProductBase, InsuranceProductType} from "~/types/InsuranceProduct";
 import {PageWrapper} from "~/components/PageWrapper";
+import {BackButton} from "~/components/BackButton";
 
 export function meta({}: Route.MetaArgs) {
     return [{title: "Safehaven Admin - Create a new insurance product"}];
@@ -70,7 +71,7 @@ export default function CreateProductPage() {
     }
 
     return (
-        <PageWrapper title="New Product">
+        <PageWrapper title="New Product" Before={<BackButton to="/" label="Back to products"/>}>
             <Card>
                 <CardHeader>
                     <CardTitle className="text-base">Basic information</CardTitle>
