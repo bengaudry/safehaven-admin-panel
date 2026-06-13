@@ -1,5 +1,11 @@
 # Safehaven Admin Panel
 
+AUTHOR : Ben GAUDRY
+
+## Overview
+
+Safehavn admin panel is an interface / api to handle insurance products and their related covers.
+
 ## Technologies
 ### Backend
 
