@@ -67,7 +67,7 @@ public class InsuranceProductController {
     @PostMapping("/{id}/covers")
     public ResponseEntity<Cover> createCoverForProduct(@PathVariable Long id, @Valid @RequestBody CreateCoverRequest req) {
         return this.service.addCoverToProduct(id, req)
-                .map(ResponseEntity::ok)
+                .map(cover -> ResponseEntity.status(HttpStatus.CREATED).body(cover))
                 .orElse(ResponseEntity.notFound().build());
     }
 
